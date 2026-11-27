@@ -1,0 +1,13 @@
+HDR|CUSTOMERS
+CustomerID|FirstName|LastName|DateOfBirth|NationalInsuranceNumber|Email|Phone|AddressLine1|Town|County|PostCode|CustomerSegment|KYCStatus|CreatedDate
+1|Jamie|Gould|1951-07-05T00:00:00Z|RL475435C|jamie.gould.updated@example.com|+442074960784|184 Griffiths Mews|South Paul|South Yorkshire|WS4V 8EN|Premier|Verified|2024-08-28T00:00:00Z
+369|Oliver|Bennett|1988-04-12T00:00:00Z|AB123456C|oliver.bennett@example.com|+442079460369|12 Market Street|Camden|Greater London|NW1 8AB|Retail|Pending|2026-11-01T00:00:00Z
+370|Amelia|Foster|1988-04-12T00:00:00Z|CD234567D|amelia.foster@example.net|+441614603370|28 King Street|Manchester|Greater Manchester|M1 2AB|Premier|Verified|2026-11-01T00:00:00Z
+FTR|RECORDCOUNT|3
+
+HDR|ACCOUNTS
+AccountID|CustomerID|BranchID|AccountTypeID|SortCode|AccountNumber|OpenDate|CloseDate|Status|CurrentBalance|Currency
+1|280|5|3|16-52-03|31272427|2019-01-10T00:00:00Z||Active|21875.40|GBP
+481|369|1|1|20-10-01|70000369|2026-11-01T00:00:00Z||Active|1250.00|GBP
+482|370|2|2|01-20-02|70000370|2026-11-01T00:00:00Z||Active|5420.75|GBP
+FTR|RECORDCOUNT|3
