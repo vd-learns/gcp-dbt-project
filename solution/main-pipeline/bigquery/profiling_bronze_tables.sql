@@ -301,4 +301,4 @@ FROM `vd-learns-hackathon.bronze_vd_learns.loanpayments` p
 LEFT JOIN `vd-learns-hackathon.bronze_vd_learns.loans` l
   ON TRIM(p.LoanID) = TRIM(l.LoanID)
 
-ORDER BY relationship;
+ORDER BY relationship; 
