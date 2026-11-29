@@ -121,3 +121,22 @@ gcloud dataproc clusters list \
 - If multiple clusters are running, select any suitable cluster.
 
 <badge color="success">Validation</badge> Verify that the PySpark job is submitted successfully and check its execution status in Dataproc.
+
+---
+
+##### 8. Validate Bronze Data and Audit Records
+
+**Bronze Data Validation**
+- Open **BigQuery Studio**.
+- Navigate to your Bronze Dataset.
+- Verify that all expected Bronze tables have been created successfully.
+
+**Control Tables Validation**
+
+Verify that audit records have been inserted into the following Control tables:
+
+- **Batch Audit** – Batch execution details and status.
+- **Entity Audit** – Entity-level ingestion details and record counts.
+- **Quarantine** – Records rejected or quarantined during ingestion.
+
+<badge color="success">Final Check</badge> Confirm that Bronze tables contain the ingested data and the Control tables contain the corresponding audit and quarantine records.
