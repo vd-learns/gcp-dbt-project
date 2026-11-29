@@ -302,3 +302,168 @@ LEFT JOIN `vd-learns-hackathon.bronze_vd_learns.loans` l
   ON TRIM(p.LoanID) = TRIM(l.LoanID)
 
 ORDER BY relationship; 
+
+
+
+-- == Date and timestamp profiling
+WITH date_values AS (
+  SELECT 'BRANCHES' entity, 'OpenDate' field,
+         CAST(OpenDate AS STRING) raw_value,
+         SAFE_CAST(SUBSTR(NULLIF(TRIM(CAST(OpenDate AS STRING)), ''), 1, 10) AS DATE) IS NOT NULL AS is_valid
+  FROM `vd-learns-hackathon.bronze_vd_learns.branches`
+
+  UNION ALL
+  SELECT 'EMPLOYEES', 'HireDate', CAST(HireDate AS STRING),
+         SAFE_CAST(SUBSTR(NULLIF(TRIM(CAST(HireDate AS STRING)), ''), 1, 10) AS DATE) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.employees`
+
+  UNION ALL
+  SELECT 'CUSTOMERS', 'DateOfBirth', CAST(DateOfBirth AS STRING),
+         SAFE_CAST(SUBSTR(NULLIF(TRIM(CAST(DateOfBirth AS STRING)), ''), 1, 10) AS DATE) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.customers`
+
+  UNION ALL
+  SELECT 'CUSTOMERS', 'CreatedDate', CAST(CreatedDate AS STRING),
+         SAFE_CAST(SUBSTR(NULLIF(TRIM(CAST(CreatedDate AS STRING)), ''), 1, 10) AS DATE) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.customers`
+
+  UNION ALL
+  SELECT 'ACCOUNTS', 'OpenDate', CAST(OpenDate AS STRING),
+         SAFE_CAST(SUBSTR(NULLIF(TRIM(CAST(OpenDate AS STRING)), ''), 1, 10) AS DATE) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.accounts`
+
+  UNION ALL
+  SELECT 'ACCOUNTS', 'CloseDate', CAST(CloseDate AS STRING),
+         SAFE_CAST(SUBSTR(NULLIF(TRIM(CAST(CloseDate AS STRING)), ''), 1, 10) AS DATE) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.accounts`
+
+  UNION ALL
+  SELECT 'CARDS', 'IssueDate', CAST(IssueDate AS STRING),
+         SAFE_CAST(SUBSTR(NULLIF(TRIM(CAST(IssueDate AS STRING)), ''), 1, 10) AS DATE) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.cards`
+
+  UNION ALL
+  SELECT 'CARDS', 'ExpiryDate', CAST(ExpiryDate AS STRING),
+         SAFE_CAST(SUBSTR(NULLIF(TRIM(CAST(ExpiryDate AS STRING)), ''), 1, 10) AS DATE) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.cards`
+
+  UNION ALL
+  SELECT 'TRANSACTIONS', 'TransactionDateTime',
+         CAST(TransactionDateTime AS STRING),
+         SAFE_CAST(NULLIF(TRIM(CAST(TransactionDateTime AS STRING)), '') AS TIMESTAMP) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.transactions`
+
+  UNION ALL
+  SELECT 'LOANS', 'StartDate', CAST(StartDate AS STRING),
+         SAFE_CAST(SUBSTR(NULLIF(TRIM(CAST(StartDate AS STRING)), ''), 1, 10) AS DATE) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.loans`
+
+  UNION ALL
+  SELECT 'LOANPAYMENTS', 'DueDate', CAST(DueDate AS STRING),
+         SAFE_CAST(SUBSTR(NULLIF(TRIM(CAST(DueDate AS STRING)), ''), 1, 10) AS DATE) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.loanpayments`
+
+  UNION ALL
+  SELECT 'LOANPAYMENTS', 'PaymentDate', CAST(PaymentDate AS STRING),
+         SAFE_CAST(SUBSTR(NULLIF(TRIM(CAST(PaymentDate AS STRING)), ''), 1, 10) AS DATE) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.loanpayments`
+)
+SELECT
+  entity,
+  field,
+  COUNT(*) AS total_rows,
+  COUNTIF(NULLIF(TRIM(raw_value), '') IS NULL) AS blank_or_null,
+  COUNTIF(NULLIF(TRIM(raw_value), '') IS NOT NULL AND is_valid) AS valid_values,
+  COUNTIF(NULLIF(TRIM(raw_value), '') IS NOT NULL AND NOT is_valid) AS invalid_nonblank,
+  STRING_AGG(
+    DISTINCT IF(
+      NULLIF(TRIM(raw_value), '') IS NOT NULL AND NOT is_valid,
+      raw_value,
+      NULL
+    ),
+    ', ' LIMIT 5
+  ) AS invalid_examples
+FROM date_values
+GROUP BY entity, field
+ORDER BY entity, field;
+
+
+-- == Numeric profiling
+
+WITH numeric_values AS (
+  SELECT 'ACCOUNTTYPES' entity, 'InterestRate' field,
+         CAST(InterestRate AS STRING) raw_value,
+         SAFE_CAST(NULLIF(TRIM(CAST(InterestRate AS STRING)), '') AS NUMERIC) IS NOT NULL AS is_valid
+  FROM `vd-learns-hackathon.bronze_vd_learns.accounttypes`
+
+  UNION ALL
+  SELECT 'ACCOUNTTYPES', 'MinBalance', CAST(MinBalance AS STRING),
+         SAFE_CAST(NULLIF(TRIM(CAST(MinBalance AS STRING)), '') AS NUMERIC) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.accounttypes`
+
+  UNION ALL
+  SELECT 'ACCOUNTTYPES', 'OverdraftLimit', CAST(OverdraftLimit AS STRING),
+         SAFE_CAST(NULLIF(TRIM(CAST(OverdraftLimit AS STRING)), '') AS NUMERIC) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.accounttypes`
+
+  UNION ALL
+  SELECT 'ACCOUNTS', 'CurrentBalance', CAST(CurrentBalance AS STRING),
+         SAFE_CAST(NULLIF(TRIM(CAST(CurrentBalance AS STRING)), '') AS NUMERIC) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.accounts`
+
+  UNION ALL
+  SELECT 'TRANSACTIONS', 'Amount', CAST(Amount AS STRING),
+         SAFE_CAST(NULLIF(TRIM(CAST(Amount AS STRING)), '') AS NUMERIC) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.transactions`
+
+  UNION ALL
+  SELECT 'TRANSACTIONS', 'BalanceAfter', CAST(BalanceAfter AS STRING),
+         SAFE_CAST(NULLIF(TRIM(CAST(BalanceAfter AS STRING)), '') AS NUMERIC) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.transactions`
+
+  UNION ALL
+  SELECT 'LOANS', 'PrincipalAmount', CAST(PrincipalAmount AS STRING),
+         SAFE_CAST(NULLIF(TRIM(CAST(PrincipalAmount AS STRING)), '') AS NUMERIC) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.loans`
+
+  UNION ALL
+  SELECT 'LOANS', 'InterestRate', CAST(InterestRate AS STRING),
+         SAFE_CAST(NULLIF(TRIM(CAST(InterestRate AS STRING)), '') AS NUMERIC) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.loans`
+
+  UNION ALL
+  SELECT 'LOANS', 'TermMonths', CAST(TermMonths AS STRING),
+         SAFE_CAST(NULLIF(TRIM(CAST(TermMonths AS STRING)), '') AS INT64) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.loans`
+
+  UNION ALL
+  SELECT 'LOANPAYMENTS', 'AmountDue', CAST(AmountDue AS STRING),
+         SAFE_CAST(NULLIF(TRIM(CAST(AmountDue AS STRING)), '') AS NUMERIC) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.loanpayments`
+
+  UNION ALL
+  SELECT 'LOANPAYMENTS', 'AmountPaid', CAST(AmountPaid AS STRING),
+         SAFE_CAST(NULLIF(TRIM(CAST(AmountPaid AS STRING)), '') AS NUMERIC) IS NOT NULL
+  FROM `vd-learns-hackathon.bronze_vd_learns.loanpayments`
+)
+SELECT
+  entity,
+  field,
+  COUNT(*) AS total_rows,
+  COUNTIF(NULLIF(TRIM(raw_value), '') IS NULL) AS blank_or_null,
+  COUNTIF(NULLIF(TRIM(raw_value), '') IS NOT NULL AND is_valid) AS valid_values,
+  COUNTIF(NULLIF(TRIM(raw_value), '') IS NOT NULL AND NOT is_valid) AS invalid_nonblank,
+  STRING_AGG(
+    DISTINCT IF(
+      NULLIF(TRIM(raw_value), '') IS NOT NULL AND NOT is_valid,
+      raw_value,
+      NULL
+    ),
+    ', ' LIMIT 5
+  ) AS invalid_examples
+FROM numeric_values
+GROUP BY entity, field
+ORDER BY entity, field;
+
+
+-- == 
