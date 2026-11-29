@@ -173,7 +173,7 @@ Verify that audit records have been inserted into the following Control tables:
 | Entity Audit | Entity-level ingestion details and record counts |
 | Quarantine | Records rejected or quarantined during ingestion |
 
-**Reference SQL:** `solution/main-pipeline/dataproc/profiling/control_validation.sql`
+**Reference SQL:** `solution/main-pipeline/dataproc/profiling/control_validation.sql` 
 
 > **Final Check:** Confirm that:
 > - All expected Bronze tables have been created.
@@ -211,9 +211,10 @@ ORDER BY
 
 Request ChatGPT to generate the following validation scripts using the **Bronze table metadata** extracted in Step 9:
 
-1. **Record Count Validation** – Validate record counts across Bronze tables.
-2. **Duplicate Check** – Identify duplicate records based on appropriate business keys.
-3. **NULL Validation** – Identify NULL values in columns where they are not expected.
+1. **Record Count Validation** – Validate record counts across Bronze tables.Refer : solution/main-pipeline/dataproc/profiling/bronze_counts_validation.sql
+2. **Duplicate Check** – Identify duplicate records based on appropriate business keys.Refer : solution/main-pipeline/dataproc/profiling/bronze_duplicate_check.sql
+3. **NULL Validation** – Identify NULL values in columns where they are not expected.Refer : solution/main-pipeline/dataproc/profiling/bronze_nulls_validation.sql
+
 
 **Execution:**
 - Execute the generated SQL scripts in BigQuery.
