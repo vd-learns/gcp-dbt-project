@@ -1,6 +1,6 @@
-# GCP Banking Data Ingestion – Execution Steps
+#### 1. Check Project ID
 
-## 1. Check Project ID
+---
 
 Run in Google Cloud Shell:
 
@@ -10,7 +10,9 @@ gcloud config get-value project
 
 ---
 
-## 2. Create BigQuery Datasets
+#### 2. Create BigQuery Datasets
+
+---
 
 Create the following datasets in the same location as your GCS bucket (e.g., `us-central1`).
 
@@ -23,7 +25,9 @@ Create the following datasets in the same location as your GCS bucket (e.g., `us
 
 ---
 
-## 3. Create Control Tables
+#### 3. Create Control Tables
+
+---
 
 1. Open [bronze_control_tables.sql](main-pipeline/bigquery/bronze_control_tables.sql).
 2. Execute the SQL script in BigQuery.
@@ -37,7 +41,9 @@ Example: `vd-learns-hackathon.control_vd_learns`
 
 ---
 
-## 4. Generate PySpark Script and Config JSON Files
+#### 4. Generate PySpark Script and Config JSON Files
+
+---
 
 Provide the following existing files and source file details:
 
@@ -70,7 +76,9 @@ Provide the following existing files and source file details:
 
 ---
 
-## 5. Upload PySpark Script and Config JSON Files to GCS
+#### 5. Upload PySpark Script and Config JSON Files to GCS
+
+---
 
 1. Create a folder in your existing GCS bucket (or use another bucket).
 2. Upload both the PySpark script and JSON config file.
@@ -90,7 +98,9 @@ Run the updated shell script from Google Cloud Shell.
 
 ---
 
-## 6. Identify a Running Dataproc Cluster
+#### 6. Identify a Running Dataproc Cluster
+
+---
 
 Run the following command in Google Cloud Shell to list running Dataproc clusters in your desired region.
 
@@ -108,7 +118,9 @@ gcloud dataproc clusters list \
 
 ---
 
-## 7. Submit PySpark Code to Dataproc
+#### 7. Submit PySpark Code to Dataproc
+
+---
 
 Submit the PySpark script to a running Dataproc cluster.
 
@@ -127,9 +139,11 @@ If multiple clusters are running, select any suitable cluster.
 
 ---
 
-## 8. Validate Bronze Data and Audit Records
+#### 8. Validate Bronze Data and Audit Records
 
-### A. Bronze Data Validation
+---
+
+###### A. Bronze Data Validation
 
 1. Open BigQuery Studio.
 2. Navigate to the Bronze Dataset.
@@ -164,7 +178,7 @@ ORDER BY table_name;
 
 **Note:** Update the Project ID and Dataset Name according to your GCP configuration.
 
-### B. Control Tables Validation
+###### B. Control Tables Validation
 
 Verify that audit records have been inserted into the following Control tables:
 
@@ -185,7 +199,9 @@ Reference: [control_validation.sql](main-pipeline/dataproc/profiling/control_val
 
 ---
 
-## 9. Extract Column Metadata from Bronze Tables
+#### 9. Extract Column Metadata from Bronze Tables
+
+---
 
 Run the following SQL in BigQuery to extract column names, data types, and nullability information for all Bronze tables.
 
@@ -210,7 +226,9 @@ ORDER BY
 
 ---
 
-## 10. Generate Bronze Data Validation Scripts
+#### 10. Generate Bronze Data Validation Scripts
+
+---
 
 Request ChatGPT to generate the following validation scripts using the Bronze table metadata extracted in Step 9.
 
