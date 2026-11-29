@@ -1,5 +1,7 @@
 # Find running DataProc Cluster
-#gcloud dataproc clusters list --region=us-central1 --filter="status.state = RUNNING"
+gcloud dataproc clusters list \
+    --region=us-central1 \
+    --filter="status.state = RUNNING"
 
 # Submit Pyspark file (.py) ito running DataProc Cluster to move data from GCS to Bigquery
 gcloud dataproc jobs submit pyspark \
