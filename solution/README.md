@@ -81,7 +81,43 @@ Provide the following existing files and source file details:
 <badge color="warning">Before Execution</badge>
 
 Update the following in `Editor_to_GCS.sh`:
+
 - **Editor Path:** Local path of your PySpark and JSON files in Cloud Shell Editor.
 - **GCS Directory:** Destination GCS bucket and folder path.
 
 Run the updated shell script from **Google Cloud Shell** to upload the files.
+
+<badge color="success">Validation</badge> Verify the GCS bucket directory to confirm that both files have been uploaded successfully.
+
+---
+
+##### 6. Identify a Running Dataproc Cluster
+
+Execute the following command in **Google Cloud Shell** to list all running Dataproc clusters in your desired region.
+
+**Reference Script:** `solution/main-pipeline/dataproc/find_running_cluster.sh`
+
+Update the region as required.
+
+```bash
+gcloud dataproc clusters list \
+    --region=us-central1 \
+    --filter="status.state = RUNNING"
+```
+
+<badge color="success">Validation</badge> Confirm that the desired Dataproc cluster is in the **RUNNING** state before proceeding.
+
+---
+
+##### 7. Submit PySpark Code to the Running Dataproc Cluster
+
+- Submit the PySpark script to a **RUNNING Dataproc cluster**.
+- **Reference Script:** `solution/main-pipeline/dataproc/dataproc_run.sh`
+- Update the following values in the script according to your GCP project:
+  - **Cluster Name**
+  - **Config JSON File (GCS path)**
+  - **Region**
+  - **Project ID**
+- If multiple clusters are running, select any suitable cluster.
+
+<badge color="success">Validation</badge> Verify that the PySpark job is submitted successfully and check its execution status in Dataproc.
