@@ -19,19 +19,69 @@ Create the following datasets in the **same location as your GCS bucket** (e.g.,
 | `gold` |
 | `control` |
 
-<text-placeholder />
-
-**Important:** Check the GCS bucket location in the GCP Console and use the **same location** when creating all datasets.
+<badge color="warning">Important</badge> Check the GCS bucket location in the GCP Console and use the **same location** when creating all datasets.
 
 ---
 
 ##### 3. Create Control Tables
 
-- Open the SQL file:  
-  `solution/main-pipeline/bigquery/bronze_control_tables.sql`
+- Open the SQL file: `solution/main-pipeline/bigquery/bronze_control_tables.sql`
 - Run the SQL script in **BigQuery**.
 - Before execution, update the **Project ID** and **Control Dataset name**.
 
-  Example: `vd-learns-hackathon.control_vd_learns`
+  **Example:** `vd-learns-hackathon.control_vd_learns`
 
-**Validation:** Verify that all control tables have been created successfully under the Control Dataset in BigQuery.
+<badge color="success">Validation</badge> Verify that all control tables have been created successfully under the Control Dataset in BigQuery.
+
+---
+
+##### 4. Generate PySpark Script and Config JSON Files
+
+Provide the following existing files and source file details:
+
+| Item | Example |
+|---|---|
+| Source file | `gs://source-vd-learns/text-files/Day0_Interleaved.txt` |
+| Existing PySpark script | `solution/main-pipeline/pyspark/bankevaldb_ingestion.py` |
+| Existing JSON config | `solution/main-pipeline/pyspark/config/day0_ingestion_config.json` |
+
+**Instructions:**
+- Provide the source file, existing PySpark script, and JSON config file.
+- Mention that the **Control Tables structure remains unchanged**.
+- Request updated PySpark and JSON config files based on your actual project and dataset details.
+
+**Provide your actual configuration values:**
+
+```json
+{
+  "project_id": "vd-learns-hackathon",
+  "source_system": "BankEvalDB",
+  "source_file": "gs://source-vd-learns/text-files/Day0_Interleaved.txt",
+  "target_dataset": "bronze_vd_learns",
+  "control_dataset": "control_vd_learns",
+  "batch_id": "DAY0_BASELINE"
+}
+```
+
+<badge color="success">Final Check</badge> Ensure the generated PySpark script and JSON config use your actual GCP project, GCS bucket, and BigQuery dataset names.
+
+---
+
+##### 5. Upload PySpark Script and Config JSON Files to GCS
+
+- Create a new folder in your existing GCS bucket (or use another bucket).
+- Upload both the **PySpark script** and **JSON config file** to that folder.
+
+**Alternatively:**
+- Place both files in the Cloud Shell Editor.
+- Use the provided shell script to upload them to GCS.
+
+**Reference:** `solution/main-pipeline/dataproc/Editor_to_GCS.sh`
+
+<badge color="warning">Before Execution</badge>
+
+Update the following in `Editor_to_GCS.sh`:
+- **Editor Path:** Local path of your PySpark and JSON files in Cloud Shell Editor.
+- **GCS Directory:** Destination GCS bucket and folder path.
+
+Run the updated shell script from **Google Cloud Shell** to upload the files.
