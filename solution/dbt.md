@@ -6,7 +6,7 @@ Verify that all four datasets are created in the expected region.
 
 
       
-- **Run in Google Cloud Shell**
+- ##### Run in Google Cloud Shell
 
 ```bash
 for dataset in bronze_vd_learns silver_vd_learns gold_vd_learns control_vd_learns; do
